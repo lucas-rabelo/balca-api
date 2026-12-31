@@ -1,0 +1,23 @@
+# Apenas o PostgreSQL para desenvolvimento local.
+# Uso: docker compose up -d  (depois: npm run migration:run && npm run seed)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: balca-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: balca
+      POSTGRES_PASSWORD: balca
+      POSTGRES_DB: balca
+    ports:
+      - "5432:5432"
+    volumes:
+      - balca-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U balca -d balca"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  balca-pgdata:
